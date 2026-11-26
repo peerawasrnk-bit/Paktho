@@ -102,7 +102,7 @@
         
         .news-card-simple.is-center { transform: scale(1.15); opacity: 1; z-index: 10; border-color: var(--light-pink); box-shadow: 0 20px 40px rgba(216, 27, 96, 0.15); }
         
-        .news-card-img { position: relative; height: 420px; background: #fafafa; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; }
+        .news-card-img { position: relative; height: 500px; background: #fafafa; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; }
         .news-card-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
 
         .zoom-hint { position: absolute; bottom: 15px; right: 15px; background: rgba(216, 27, 96, 0.8); color: white; padding: 8px 15px; border-radius: 20px; font-size: 13px; opacity: 0; transition: 0.3s; pointer-events: none; display: flex; align-items: center; gap: 5px; }
@@ -441,7 +441,6 @@
                     </div>
                 </div>
 
-               <!-- หมวดที่ 3: โครงการดีดี (ไม่ตัดทอนรูปภาพใดๆ) -->
                 <div class="category-block">
                     <h3 class="category-title"><i class="fa-solid fa-hand-holding-heart"></i> โครงการดีดีเพื่อชาวปากท่อ</h3>
                     <div class="carousel-container">
@@ -456,7 +455,6 @@
                     </div>
                 </div>
 
-                <!-- หมวดที่ 4: ขอขอบคุณ (คืนชีพกลับมาครบ 10 รูป 100%) -->
                 <div class="category-block">
                     <h3 class="category-title"><i class="fa-solid fa-gift"></i> โรงพยาบาลปากท่อขอขอบคุณผู้มีอุปการคุณทุกท่าน</h3>
                     <div class="carousel-container">
@@ -509,7 +507,6 @@
                     </div>
                 </div>
 
-                <!-- ประกาศจัดซื้อและเรื่องแจ้ง -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px;">
                     <div class="list-news">
                         <h3 style="color:#f39c12; margin-bottom:15px; border-bottom:2px solid #f39c12; padding-bottom:10px;">ประกาศจัดซื้อ / จัดจ้าง</h3>
@@ -530,7 +527,6 @@
             </div>
         </section>
 
-        <!-- 🌟 ย้ายตารางคลินิกมาไว้ด้านล่างสุดก่อนเครือข่าย -->
         <section class="container clinic-table-section">
             <h2 class="section-title"><i class="fa-solid fa-user-doctor"></i> ตารางคลินิกบริการ</h2>
             <div class="info-box">
@@ -618,7 +614,6 @@
             </div>
         </section>
 
-        <!-- เครือข่าย รพ.สต. -->
         <section class="container network-section" id="contact-section">
             <h3 style="color:var(--primary-pink); text-align: center; font-size: 26px; margin-bottom: 20px;"><i class="fa-solid fa-network-wired"></i> เครือข่าย รพ.สต. ในพื้นที่</h3>
             <div class="network-grid">
@@ -634,7 +629,7 @@
         </section>
     </div>
 
-    <!-- ================== PAGE 2: หน้าเจ้าหน้าที่ (Staff Portal) ================== -->
+    <!-- ================== (Staff Portal) ================== -->
     <div id="page-staff" class="page">
         <div class="container">
             <div class="staff-container">
@@ -655,7 +650,7 @@
                     <div class="system-links">
                         <h4 style="font-size: 20px; margin-bottom: 15px; color: var(--primary-pink);"><i class="fa-solid fa-link"></i> ระบบงานสนับสนุน (อัพเดตตามตาราง)</h4>
                         <div class="system-tags">
-                            <!-- ลิงก์ระบบเจ้าหน้าที่ครบทุกรายการตามต้นฉบับ -->
+                            
                             <span class="tag" onclick="window.open('http://www.pthosp.net/doctor/', '_blank')">ตรวจสอบข้อมูลผู้ให้บริการ HOSxP</span>
                             <span class="tag" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSc8ZBV84tWCwL0Vm11KTEZnZCj57MRQM6oyUlekkijn6C0ISw/viewform', '_blank')">กรอกประวัติ จนท.ใหม่ Online</span>
                             <span class="tag" onclick="window.open('https://nonhr.moph.go.th/', '_blank')">ข้อมูลบุคลากรรายบุคคล NonHR</span>
@@ -704,7 +699,6 @@
         </div>
     </div>
 
-    <!-- ================== Footer ================== -->
     <footer>
         <div class="container">
             <p style="margin-bottom: 10px;">โรงพยาบาลปากท่อ เลขที่ 201/10 หมู่ 8 ถ.ท้าวอู่ทอง ต.ปากท่อ อ.ปากท่อ จ.ราชบุรี 70140 | โทรศัพท์ 032-282530-31</p>
@@ -715,7 +709,6 @@
         </div>
     </footer>
 
-    <!-- ================== ปุ่ม Back to Top ================== -->
     <button id="backToTop" onclick="scrollToTop()" title="กลับขึ้นด้านบน"><i class="fa-solid fa-arrow-up"></i></button>
 
     <!-- โครงสร้างหน้าต่าง Popup ซูมภาพ (Lightbox) -->
@@ -726,7 +719,6 @@
         </div>
     </div>
 
-    <!-- โครงสร้างหน้าต่าง Popup รายชื่อเครือข่าย รพ.สต. -->
     <div id="networkModal" class="image-modal" onclick="closeNetworkModal()">
         <div class="modal-wrapper" style="width: 800px; max-width: 90vw; height: auto; max-height: 85vh; background: #fff; border-radius: 15px; padding: 30px; flex-direction: column; align-items: stretch; justify-content: flex-start; overflow: hidden;" onclick="event.stopPropagation();">
             
@@ -759,9 +751,7 @@
         </div>
     </div>
 
-    <!-- ================== JavaScript ================== -->
     <script>
-        // 1. เปลี่ยนหน้าเว็บ
         function switchPage(e, pageId) {
             document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
             document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
@@ -780,7 +770,6 @@
             }
         }
 
-        // 🌟 2. อัปเดต: ฟังก์ชันขยายใหญ่รูปตรงกลาง (เพิ่มระบบลดภาระการคำนวณ ป้องกันเครื่องค้าง)
         let isCheckingCenter = false;
         function checkCenterCard() {
             if (isCheckingCenter) return;
@@ -815,7 +804,6 @@
             });
         }
 
-        // 🌟 3. อัปเดต: ฟังก์ชันเลื่อนภาพ Slider (เพิ่มระบบ Failsafe ป้องกันการล็อคค้างถาวร)
         let isSliding = { track1: false, track2: false, track3: false, track4: false };
 
         function slideCarousel(trackId, direction) {
@@ -830,7 +818,6 @@
 
             const itemWidth = track.firstElementChild.clientWidth + 30; 
 
-            // ระบบกันค้าง: บังคับปลดล็อคอัตโนมัติใน 800ms หากมี Error
             const failsafeUnlock = setTimeout(() => { isSliding[trackId] = false; }, 800);
 
             if (direction === 1) {
@@ -870,7 +857,6 @@
             track.addEventListener('scroll', checkCenterCard);
         });
 
-        // 🌟 4. อัปเดต: ตรวจจับปัดนิ้วในมือถือ (หน่วงเวลาสลับ DOM ไม่ให้เบราว์เซอร์ช็อค)
         let swipeTimeouts = {};
         function handleMobileSwipeLoop(trackId) {
             const track = document.getElementById(trackId);
@@ -897,11 +883,10 @@
                         track.style.scrollBehavior = 'smooth';
                         checkCenterCard();
                     }
-                }, 150); // รอให้นิ้วหยุดปัด 0.15 วินาที ค่อยสลับรูป
+                }, 150); 
             });
         }
 
-        // 5. สไลด์เลื่อนอัตโนมัติ
         let autoSlideIntervals = {};
         
         function startAutoSlide(trackId) {
@@ -921,7 +906,6 @@
             track.ontouchend = () => startAutoSlide(trackId);
         }
 
-        // สั่งทำงานตอนเปิดเว็บ
         window.addEventListener('load', function() {
             if (sessionStorage.getItem('splashClosed')) {
                 document.getElementById('splashScreen').style.display = 'none';
@@ -936,7 +920,6 @@
             setTimeout(checkCenterCard, 200);
         });
 
-        // 6. ปุ่ม Back to Top และ Modal
         window.addEventListener('scroll', function() {
             const btn = document.getElementById('backToTop');
             if (window.scrollY > 300) {
