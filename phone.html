@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หมายเลขโทรศัพท์ภายใน - โรงพยาบาลปากท่อ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-pink: #D81B60;
+            --accent-pink: #F06292;
+            --light-pink: #FCE4EC;
+            --bg-pink: #FFF5F8;
+            --gray-text: #555;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+        body { background-color: var(--bg-pink); color: #333; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; font-size: 16px; }
+        .container { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        header { background: #fff; box-shadow: 0 2px 15px rgba(216, 27, 96, 0.08); position: sticky; top: 0; z-index: 100; }
+        .header-main { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; flex-wrap: wrap; gap: 15px; }
+        .logo { display: flex; align-items: center; gap: 15px; font-size: 26px; font-weight: 700; color: var(--primary-pink); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+        nav ul { list-style: none; display: flex; gap: 20px; align-items: center; }
+        nav > ul > li { position: relative; padding: 10px 0; }
+        nav a { text-decoration: none; color: #333; font-weight: 500; font-size: 17px; cursor: pointer; transition: 0.3s; padding: 10px 15px; border-radius: 6px; white-space: nowrap; }
+        nav a:hover { color: var(--primary-pink); background: var(--light-pink); }
+        .btn-staff { background: var(--primary-pink) !important; color: white !important; padding: 10px 24px !important; border-radius: 25px !important; }
+        .btn-staff:hover { background: #b0124a !important; color: white !important; }
+
+        /* Page Header */
+        #page-tel { padding-bottom: 70px; flex: 1; }
+        .page-header { text-align: center; padding: 40px 0 30px; }
+        .page-header h1 { font-size: 32px; color: var(--primary-pink); margin-bottom: 8px; }
+        .page-header p { color: var(--gray-text); font-size: 16px; }
+        .tel-highlight { color: var(--primary-pink); font-weight: 600; text-decoration: none; }
+        .tel-highlight:hover { text-decoration: underline; }
+        .date-badge { background: var(--light-pink); color: var(--primary-pink); padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; }
+
+        /* Search Box */
+        .tel-search-box { max-width: 600px; margin: 0 auto 35px auto; position: relative; }
+        .tel-search-box i { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--accent-pink); font-size: 18px; }
+        .tel-search-box input { width: 100%; padding: 14px 20px 14px 50px; border-radius: 50px; border: 2px solid var(--light-pink); background: #fff; font-size: 16px; outline: none; transition: 0.3s; box-shadow: 0 5px 15px rgba(216, 27, 96, 0.05); }
+        .tel-search-box input:focus { border-color: var(--primary-pink); box-shadow: 0 5px 20px rgba(216, 27, 96, 0.12); }
+
+        /* Grid อาคาร */
+        .tel-buildings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; align-items: start; }
+        .tel-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid var(--light-pink); box-shadow: 0 8px 25px rgba(216, 27, 96, 0.06); }
+        .tel-card-header { padding: 20px 25px; color: #fff; display: flex; align-items: center; gap: 12px; }
+        .tel-card-header.building-admin { background: linear-gradient(135deg, #1976D2, #42A5F5); }
+        .tel-card-header.building-opd { background: linear-gradient(135deg, #2E7D32, #66BB6A); }
+        .tel-card-header i { font-size: 24px; }
+        .tel-card-header h3 { font-size: 20px; font-weight: 600; margin: 0; }
+
+        /* รายการเบอร์ */
+        .tel-list { padding: 10px 20px 20px 20px; }
+        .tel-row { display: flex; align-items: center; gap: 15px; padding: 11px 10px; border-bottom: 1px dashed #f0f0f0; transition: 0.2s; }
+        .tel-row:last-child { border-bottom: none; }
+        .tel-row:hover { background: var(--bg-pink); border-radius: 8px; }
+        .ext-badge { min-width: 60px; text-align: center; background: #E3F2FD; color: #1565C0; font-weight: 700; font-size: 16px; padding: 5px 10px; border-radius: 8px; flex-shrink: 0; }
+        .ext-badge.opd { background: #E8F5E9; color: #2E7D32; }
+        .dept-name { color: #333; font-size: 15px; }
+
+        /* ปุ่มด้านล่าง */
+        .tel-footer-action { text-align: center; margin-top: 40px; }
+        .btn-contact-staff { display: inline-flex; align-items: center; gap: 10px; background: var(--primary-pink); color: #fff; text-decoration: none; padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 16px; transition: 0.3s; box-shadow: 0 5px 15px rgba(216, 27, 96, 0.2); }
+        .btn-contact-staff:hover { background: #b0124a; transform: translateY(-2px); }
+
+        /* Footer */
+        footer { background: #3c1020; color: #fce4ec; padding: 35px 0; text-align: center; font-size: 15px; margin-top: auto; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .tel-buildings-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .header-main { flex-direction: column; align-items: center; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .page-header h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-main">
+            <a href="index.html" class="logo">
+                <img src="Picture/logo.png" alt="โลโก้โรงพยาบาลปากท่อ" style="height: 65px; width: auto; margin-right: 10px;" onerror="this.style.display='none'">
+                โรงพยาบาลปากท่อ
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="index.html#about-section">เกี่ยวกับเรา</a></li>
+                    <li><a href="index.html#services-section">บริการประชาชน</a></li>
+                    <li><a href="index.html#contact-section">ติดต่อเรา</a></li>
+                    <li><a href="index.html#news-section">ข่าวสาร</a></li>
+                    <li><a href="staff.html" class="btn-staff"><i class="fa-solid fa-user-check"></i> สำหรับเจ้าหน้าที่</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="page-tel">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fa-solid fa-phone-volume"></i> หมายเลขโทรศัพท์ภายในโรงพยาบาลปากท่อ</h1>
+                <p>เบอร์โทรศัพท์อัตโนมัติ: <a href="tel:032282530" class="tel-highlight">032-282530-31</a> | โทรสาร (Fax): <strong>032-281585</strong></p>
+                <span class="date-badge">
+                    <i class="fa-regular fa-clock"></i> ปรับปรุงข้อมูล ณ วันที่ 06/08/2569
+                </span>
+            </div>
+
+            <!-- ช่องค้นหาเบอร์ภายใน -->
+            <div class="tel-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="telSearchInput" placeholder="ค้นหาชื่อหน่วยงาน หรือ เบอร์ต่อ (เช่น ห้องบัตร, ยา, 500)..." onkeyup="filterTel()">
+            </div>
+
+            <!-- ตารางแสดงเบอร์แบ่งตามอาคาร -->
+            <div class="tel-buildings-grid">
+
+                <!-- อาคารที่ 1: อาคารอำนวยการ -->
+                <div class="tel-card">
+                    <div class="tel-card-header building-admin">
+                        <i class="fa-solid fa-building"></i>
+                        <h3>อาคารอำนวยการ</h3>
+                    </div>
+                    <div class="tel-list">
+                        <div class="tel-row"><span class="ext-badge">100</span><span class="dept-name">โต๊ะประชาสัมพันธ์</span></div>
+                        <div class="tel-row"><span class="ext-badge">102</span><span class="dept-name">ป้อมยามหลัง รพ.</span></div>
+                        <div class="tel-row"><span class="ext-badge">207</span><span class="dept-name">ห้องหัวหน้าพยาบาล</span></div>
+                        <div class="tel-row"><span class="ext-badge">210</span><span class="dept-name">ห้องบัตร</span></div>
+                        <div class="tel-row"><span class="ext-badge">212</span><span class="dept-name">ห้องจ่ายยา (นอกเวลา)</span></div>
+                        <div class="tel-row"><span class="ext-badge">214</span><span class="dept-name">อุบัติเหตุ-ฉุกเฉิน</span></div>
+                        <div class="tel-row"><span class="ext-badge">215</span><span class="dept-name">ห้ององค์กรแพทย์</span></div>
+                        <div class="tel-row"><span class="ext-badge">217</span><span class="dept-name">ห้องคลอด</span></div>
+                        <div class="tel-row"><span class="ext-badge">218</span><span class="dept-name">ห้องผ่าตัด</span></div>
+                        <div class="tel-row"><span class="ext-badge">219</span><span class="dept-name">ห้องเอกซเรย์</span></div>
+                        <div class="tel-row"><span class="ext-badge">225</span><span class="dept-name">ห้องพักแพทย์ ER</span></div>
+                        <div class="tel-row"><span class="ext-badge">226</span><span class="dept-name">แผนกซักฟอก</span></div>
+                        <div class="tel-row"><span class="ext-badge">227</span><span class="dept-name">โภชนาการ</span></div>
+                        <div class="tel-row"><span class="ext-badge">229</span><span class="dept-name">คลังยา</span></div>
+                        <div class="tel-row"><span class="ext-badge">231</span><span class="dept-name">ยานพาหนะ</span></div>
+                        <div class="tel-row"><span class="ext-badge">233</span><span class="dept-name">งานซ่อมบำรุง</span></div>
+                        <div class="tel-row"><span class="ext-badge">234</span><span class="dept-name">หน่วยจ่ายกลาง</span></div>
+                        <div class="tel-row"><span class="ext-badge">236</span><span class="dept-name">ห้องเก็บเงิน (นอกเวลา)</span></div>
+                        <div class="tel-row"><span class="ext-badge">241</span><span class="dept-name">งานประกันสุขภาพ</span></div>
+                        <div class="tel-row"><span class="ext-badge">245</span><span class="dept-name">ห้องเอกซเรย์ (จุดยื่นบัตร)</span></div>
+                        <div class="tel-row"><span class="ext-badge">247</span><span class="dept-name">ระบบบ่อบำบัด</span></div>
+                        <div class="tel-row"><span class="ext-badge">248</span><span class="dept-name">คลังวัสดุการแพทย์</span></div>
+                        <div class="tel-row"><span class="ext-badge">252</span><span class="dept-name">คลินิกโรคปอด</span></div>
+                        <div class="tel-row"><span class="ext-badge">301</span><span class="dept-name">งานเวชฯ (ฝากครรภ์)</span></div>
+                        <div class="tel-row"><span class="ext-badge">302</span><span class="dept-name">ห้องประชุมไผ่สีสุก</span></div>
+                        <div class="tel-row"><span class="ext-badge">303</span><span class="dept-name">งานเวชฯ (วัยรุ่น, วัยทำงาน, ผู้สูงอายุ)</span></div>
+                        <div class="tel-row"><span class="ext-badge">306</span><span class="dept-name">งานเวชฯ (วัคซีน, ควบคุมโรค)</span></div>
+                        <div class="tel-row"><span class="ext-badge">308</span><span class="dept-name">ป้อมยามหน้า รพ.</span></div>
+                        <div class="tel-row"><span class="ext-badge">314</span><span class="dept-name">ห้องทำแผล ฉีดยา</span></div>
+                        <div class="tel-row"><span class="ext-badge">316</span><span class="dept-name">คลินิกสุขภาพจิต, บำบัดยาเสพติด</span></div>
+                    </div>
+                </div>
+
+                <!-- อาคารที่ 2: อาคารผู้ป่วยนอก -->
+                <div class="tel-card">
+                    <div class="tel-card-header building-opd">
+                        <i class="fa-solid fa-hospital"></i>
+                        <h3>อาคารผู้ป่วยนอก</h3>
+                    </div>
+                    <div class="tel-list">
+                        <div class="tel-row"><span class="ext-badge opd">400</span><span class="dept-name">ห้องจ่ายยา IPD ในเวลา</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">401</span><span class="dept-name">ห้องจ่ายยา (เคาน์เตอร์ยา) ในเวลา</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">402</span><span class="dept-name">ห้องเก็บเงิน (ในเวลา)</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">403</span><span class="dept-name">ห้องบัตร (ตึกใหม่)</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">407</span><span class="dept-name">โต๊ะนัดคนไข้ / ห้องตรวจ 1</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">408</span><span class="dept-name">ห้องตรวจ 2</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">409</span><span class="dept-name">โต๊ะซักประวัติ / ห้องตรวจ 3</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">410</span><span class="dept-name">ห้องตรวจ 4</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">411</span><span class="dept-name"><strong>โต๊ะเลื่อนนัด</strong> / ห้องตรวจ 5 (คลินิกเบาหวาน/หอบหืด)</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">413</span><span class="dept-name">ห้องฉีดยา / ตรวจคลื่นหัวใจ</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">414</span><span class="dept-name">ห้องทำงานหัวหน้า OPD</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">415</span><span class="dept-name">ห้องตรวจภายใน</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">416</span><span class="dept-name">ห้องเจาะเลือด</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">500</span><span class="dept-name">ห้องศูนย์คอมพิวเตอร์</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">511</span><span class="dept-name">คลินิกทันตกรรม (ปชส.รับบัตร)</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">525</span><span class="dept-name">ห้อง LAB กลุ่มงานเทคนิคการแพทย์</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">601</span><span class="dept-name">ห้องหัวหน้ากลุ่มงานบริหาร</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">603</span><span class="dept-name">ห้องผู้อำนวยการ</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">604</span><span class="dept-name">ห้องเลขาผู้อำนวยการ</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">608</span><span class="dept-name">ห้องแผนไทย</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">609</span><span class="dept-name">ห้องกายภาพ</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">611</span><span class="dept-name">ห้องประชุม 1 (รักษ์ปากท่อ)</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">615</span><span class="dept-name">ตึกผู้ป่วยในชาย ตึกสงฆ์ ชั้น 2</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">616</span><span class="dept-name">ตึกผู้ป่วยในชาย ตึกสงฆ์ ชั้น 2</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">617</span><span class="dept-name">ตึกผู้ป่วยในหญิง ตึกสงฆ์ ชั้น 1</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">619</span><span class="dept-name">ตึกผู้ป่วยในหญิง ตึกสงฆ์ ชั้น 1</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">628</span><span class="dept-name">งานบัญชี</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">629</span><span class="dept-name">งานธุรการ 1</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">630</span><span class="dept-name">หัวหน้าการเงิน</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">631</span><span class="dept-name">งานพัสดุ</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">632</span><span class="dept-name">งานการเงิน</span></div>
+                        <div class="tel-row"><span class="ext-badge opd">633</span><span class="dept-name">งานธุรการ 2</span></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ปุ่มลิงก์ Contact Staff Telephone -->
+            <div class="tel-footer-action">
+                <a href="../../his" target="_blank" class="btn-contact-staff">
+                    <i class="fa-solid fa-address-book"></i> CONTACT STAFF TELEPHONE
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 8px;">โรงพยาบาลปากท่อ เลขที่ 201/10 หมู่ 8 ถ.ท้าวอู่ทอง ต.ปากท่อ อ.ปากท่อ จ.ราชบุรี 70140 | โทรศัพท์ 032-282530-31</p>
+            <p style="color: #f8bbd0;">Copyright 2026 by Paktho Computer Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- สคริปต์ค้นหาเบอร์ต่อภายใน -->
+    <script>
+        function filterTel() {
+            const keyword = document.getElementById('telSearchInput').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('.tel-row');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(keyword) ? 'flex' : 'none';
+            });
+        }
+    </script>
+
+</body>
+</html>
