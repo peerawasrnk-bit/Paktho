@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ดาวน์โหลดแบบฟอร์ม - โรงพยาบาลปากท่อ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-pink: #D81B60;
+            --accent-pink: #F06292;
+            --light-pink: #FCE4EC;
+            --bg-pink: #FFF5F8;
+            --gray-text: #555;
+            --table-hover: #fff0f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+        body { background-color: var(--bg-pink); color: #333; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; font-size: 16px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        header { background: #fff; box-shadow: 0 2px 15px rgba(216, 27, 96, 0.08); position: sticky; top: 0; z-index: 100; }
+        .header-main { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; flex-wrap: wrap; gap: 15px; max-width: 1320px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+        .logo { display: flex; align-items: center; gap: 15px; font-size: 26px; font-weight: 700; color: var(--primary-pink); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+        nav ul { list-style: none; display: flex; gap: 20px; align-items: center; }
+        nav > ul > li { position: relative; padding: 10px 0; }
+        nav a { text-decoration: none; color: #333; font-weight: 500; font-size: 17px; cursor: pointer; transition: 0.3s; padding: 10px 15px; border-radius: 6px; white-space: nowrap; }
+        nav a:hover { color: var(--primary-pink); background: var(--light-pink); }
+        .btn-staff { background: var(--primary-pink) !important; color: white !important; padding: 10px 24px !important; border-radius: 25px !important; }
+        .btn-staff:hover { background: #b0124a !important; color: white !important; }
+
+        /* Page Header */
+        #page-download { padding-bottom: 70px; flex: 1; }
+        .page-header { text-align: center; padding: 40px 0 30px; }
+        .page-header h1 { font-size: 32px; color: var(--primary-pink); margin-bottom: 8px; }
+        .page-header p { color: var(--gray-text); font-size: 16px; }
+
+        /* Table Card */
+        .download-card { background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(216, 27, 96, 0.08); border: 1px solid var(--light-pink); overflow-x: auto; }
+        .download-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid var(--light-pink); flex-wrap: wrap; gap: 10px; }
+        .download-header h2 { font-size: 20px; color: var(--primary-pink); display: flex; align-items: center; gap: 10px; }
+        .count-badge { background: var(--light-pink); color: var(--primary-pink); padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+
+        .download-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+        .download-table thead tr { background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink)); color: #fff; }
+        .download-table th { padding: 15px 16px; font-weight: 600; text-align: left; white-space: nowrap; }
+        .download-table th.center, .download-table td.center { text-align: center; }
+        .download-table td { padding: 14px 16px; border-bottom: 1px solid #f2f2f2; vertical-align: middle; }
+        .download-table tbody tr { transition: 0.2s; }
+        .download-table tbody tr:hover { background-color: var(--table-hover); }
+
+        .row-num { font-weight: 600; color: var(--primary-pink); width: 65px; }
+        .doc-title { color: #333; font-weight: 500; }
+        .doc-date { color: #777; font-size: 14px; white-space: nowrap; }
+
+        /* File Type Badge */
+        .file-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .file-pdf { background: #FFEBEE; color: #D32F2F; border: 1px solid #FFCDD2; }
+        .file-docx { background: #E3F2FD; color: #1976D2; border: 1px solid #BBDEFB; }
+
+        /* Download Button */
+        .btn-download { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-pink); color: var(--primary-pink); border: 1px solid var(--accent-pink); padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.25s; white-space: nowrap; }
+        .btn-download:hover { background: var(--primary-pink); color: #fff; border-color: var(--primary-pink); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(216, 27, 96, 0.2); }
+
+        .no-result { display: none; text-align: center; padding: 40px 20px; color: #888; }
+        .no-result i { font-size: 40px; color: var(--accent-pink); margin-bottom: 10px; display: block; }
+
+        /* Footer */
+        footer { background: #3c1020; color: #fce4ec; padding: 35px 0; text-align: center; font-size: 15px; margin-top: auto; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-main { flex-direction: column; align-items: center; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .page-header h1 { font-size: 26px; }
+            .download-card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-main">
+            <a href="index.html" class="logo">
+                <img src="Picture/logo.png" alt="โลโก้โรงพยาบาลปากท่อ" style="height: 65px; width: auto; margin-right: 10px;" onerror="this.style.display='none'">
+                โรงพยาบาลปากท่อ
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="index.html#about-section">เกี่ยวกับเรา</a></li>
+                    <li><a href="index.html#services-section">บริการประชาชน</a></li>
+                    <li><a href="index.html#contact-section">ติดต่อเรา</a></li>
+                    <li><a href="index.html#news-section">ข่าวสาร</a></li>
+                    <li><a href="staff.html" class="btn-staff"><i class="fa-solid fa-user-check"></i> สำหรับเจ้าหน้าที่</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="page-download">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fa-solid fa-file-arrow-down"></i> ดาวน์โหลดแบบฟอร์มเอกสาร</h1>
+                <p>ศูนย์รวมแบบฟอร์มและเอกสารราชการสำหรับบุคลากรและผู้ติดต่อ โรงพยาบาลปากท่อ</p>
+            </div>
+
+            <!-- ตารางรายการแบบฟอร์ม -->
+            <div class="download-card">
+                <div class="download-header">
+                    <h2><i class="fa-solid fa-folder-open"></i> รายการแบบฟอร์มทั้งหมด</h2>
+                    <span class="count-badge" id="resultCount">ทั้งหมด 25 รายการ</span>
+                </div>
+
+                <table class="download-table" id="formsTable">
+                    <thead>
+                        <tr>
+                            <th class="center">ลำดับ</th>
+                            <th>รายละเอียดแบบฟอร์ม</th>
+                            <th class="center">ประเภท</th>
+                            <th class="center">แก้ไขล่าสุด</th>
+                            <th class="center">ดาวน์โหลด</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="center row-num">1</td>
+                            <td class="doc-title">ใบลงทะเบียนการอบรม/ประชุมสัมมนา</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/2.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">2</td>
+                            <td class="doc-title">บันทึกขออนุญาตไปราชการ</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">19/10/2569</td>
+                            <td class="center"><a href="Document/form/8765-69.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">3</td>
+                            <td class="doc-title">ใบขอยกเลิกวันลา</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/10.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">4</td>
+                            <td class="doc-title">สรุปการลาของข้าราชการและลูกจ้างประจำ</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/12.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">5</td>
+                            <td class="doc-title">ใบส่งซ่อม บำรุงรักษาพัสดุ</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/5.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">6</td>
+                            <td class="doc-title">ใบขออนุญาตใช้รถส่วนกลาง</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/9.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">7</td>
+                            <td class="doc-title">ใบเบิกวัสดุอุปกรณ์</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/8.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">8</td>
+                            <td class="doc-title">ใบเบิกพัสดุ (เครื่องผ้า)</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/121.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">9</td>
+                            <td class="doc-title">ฟอร์มเปิดเผยข้อมูลส่วนตัว</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/13.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">10</td>
+                            <td class="doc-title">แบบฟอร์มสมัครใช้งาน HOSxP และอินเทอร์เน็ต</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/14.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">11</td>
+                            <td class="doc-title">แบบฟอร์มขออนุญาตเผยแพร่ข้อมูลบนเว็บไซต์</td>
+                            <td class="center"><span class="file-badge file-docx"><i class="fa-solid fa-file-word"></i> DOCX</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/15.docx" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">12</td>
+                            <td class="doc-title">แบบฟอร์มขออนุญาตการเข้าถึงกล้องวงจรปิด</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/16.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">13</td>
+                            <td class="doc-title">แบบยื่นเรื่องขอรับเงินช่วยเหลือเบื้องต้นสัมผัสสิ่งคัดหลั่งจากการให้บริการ</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/touch.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">14</td>
+                            <td class="doc-title">บันทึกข้อความรายงานอุบัติการณ์สัมผัสสิ่งคัดหลั่งในโรงพยาบาล</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/touch1.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">15</td>
+                            <td class="doc-title">หนังสือรับรองออกนอกจังหวัด (COVID-19) ลว. 11/01/2564</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/covid.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">16</td>
+                            <td class="doc-title">ใบเบิกครุภัณฑ์</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/20-Requisition of goods.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">17</td>
+                            <td class="doc-title">แบบฟอร์มสัญญาการยืมเงิน</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">23/11/2566</td>
+                            <td class="center"><a href="Document/form/Money loan agreement- 216.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">18</td>
+                            <td class="doc-title">บันทึกข้อความขอใช้พาหนะส่วนตัวไปราชการ</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/22.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">19</td>
+                            <td class="doc-title">บันทึกข้อความขออนุญาตเข้ารับการอบรม / ประชุม / สัมมนา</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">07/06/2566</td>
+                            <td class="center"><a href="Document/form/23.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">20</td>
+                            <td class="doc-title">แบบฟอร์มเบิกครุภัณฑ์นอกแผน</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">20/07/2566</td>
+                            <td class="center"><a href="Document/form/24.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">21</td>
+                            <td class="doc-title">ใบขออนุญาตเกี่ยวกับบ้านพัก</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">04/04/2567</td>
+                            <td class="center"><a href="Document/form/25.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">22</td>
+                            <td class="doc-title">แบบฟอร์มขอตัดเย็บ / ซ่อมผ้า</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">04/04/2567</td>
+                            <td class="center"><a href="Document/form/22-Clothing alterations.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">23</td>
+                            <td class="doc-title">บันทึกเบิกค่าตอบแทน ช่างนอกเวลา</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">04/04/2567</td>
+                            <td class="center"><a href="Document/form/23-OT Time Mechanical work .pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">24</td>
+                            <td class="doc-title">หลักฐานการรับ/โอน/เปลี่ยนแปลง/จำหน่าย (ครุภัณฑ์การแพทย์/สำนักงาน)</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">30/12/2568</td>
+                            <td class="center"><a href="Document/form/24-transfer slip.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                        <tr>
+                            <td class="center row-num">25</td>
+                            <td class="doc-title">แบบขอฝึกงาน/ดูงาน ที่โรงพยาบาลปากท่อ</td>
+                            <td class="center"><span class="file-badge file-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</span></td>
+                            <td class="center doc-date">08/07/2569</td>
+                            <td class="center"><a href="Document/form/25-job.pdf" target="_blank" class="btn-download"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 8px;">โรงพยาบาลปากท่อ เลขที่ 201/10 หมู่ 8 ถ.ท้าวอู่ทอง ต.ปากท่อ อ.ปากท่อ จ.ราชบุรี 70140 | โทรศัพท์ 032-282530-31</p>
+            <p style="color: #f8bbd0;">Copyright 2026 by Paktho Computer Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- สคริปต์ค้นหาแบบฟอร์มแบบเรียลไทม์ -->
+    <script>
+        function filterForms() {
+            const keyword = document.getElementById('docSearchInput').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#formsTable tbody tr');
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(keyword)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            document.getElementById('resultCount').innerText = keyword ? `พบ ${visibleCount} รายการ` : `ทั้งหมด ${rows.length} รายการ`;
+            document.getElementById('noResult').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    </script>
+
+</body>
+</html>
